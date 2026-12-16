@@ -1,0 +1,689 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>오늘의 논문 구독 신청</title>
+<style>
+:root { --ink:#1b1f23; --sub:#5b646d; --line:#cbd2d6; --accent:#1c5b4a; --tint:#eef4f1; }
+* { box-sizing:border-box; }
+body { margin:0; background:#e9edee; color:var(--ink); font:16px/28px Pretendard,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Noto Sans KR','Noto Sans CJK KR',sans-serif; word-break:keep-all; overflow-wrap:break-word; }
+main { max-width:720px; margin:0 auto; padding:24px 8px 56px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:28px 32px 32px; }
+.head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:4px 16px; padding:0 0 12px; border-bottom:2px solid var(--ink); }
+h1 { margin:0; font-size:24px; line-height:32px; }
+.langs { display:flex; margin-left:auto; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.langs button { border:0; padding:4px 12px; background:#fff; color:var(--sub); font:inherit; font-size:15px; line-height:24px; cursor:pointer; }
+.langs button[aria-pressed=true] { background:var(--tint); color:var(--accent); font-weight:bold; }
+.langs button:focus-visible { outline-offset:-2px; }
+.lead { margin:16px 0 0; }
+fieldset, .field { border:0; margin:32px 0 0; padding:0; min-width:0; }
+legend, .name { display:block; padding:0; font-weight:bold; }
+.opt { font-weight:normal; color:var(--sub); }
+.help { margin:0 0 8px; font-size:15px; line-height:24px; color:var(--sub); }
+input[type=text], input[type=email], input[type=search], textarea, select { width:100%; border:1px solid #8b959d; border-radius:8px; padding:8px 12px; background:#fff; color:inherit; font:inherit; }
+textarea { display:block; resize:vertical; }
+select { width:auto; }
+.time { display:flex; align-items:center; gap:8px; }
+input[type=checkbox], input[type=radio] { width:18px; height:18px; margin:5px 8px 5px 0; flex:none; accent-color:var(--accent); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.box { margin-top:8px; border:1px solid var(--line); border-radius:8px; }
+.group + .group { border-top:1px solid var(--line); }
+.group > summary { padding:10px 12px; cursor:pointer; font-weight:bold; }
+.group > summary .en, .arch .en { font-weight:normal; color:var(--sub); }
+.sub { padding:0 12px 12px 28px; }
+.arch { margin:4px 0; font-weight:bold; font-size:15px; }
+.cats { display:grid; grid-template-columns:1fr 1fr; gap:4px 16px; }
+label.pick { display:flex; align-items:flex-start; cursor:pointer; font-size:15px; }
+label.pick b { font-weight:bold; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.chips:empty { display:none; }
+.chips button { border:1px solid var(--accent); border-radius:8px; padding:4px 10px; background:var(--tint); color:var(--accent); font:inherit; font-size:15px; line-height:24px; cursor:pointer; }
+.row { display:flex; flex-wrap:wrap; align-items:center; gap:4px 24px; }
+.row label { display:flex; align-items:center; cursor:pointer; }
+.error { margin:8px 0 0; color:#a3262a; }
+.send { width:100%; margin-top:36px; border:0; border-radius:8px; padding:12px; background:var(--accent); color:#fff; font:inherit; font-weight:bold; cursor:pointer; }
+.send:hover { background:#154638; }
+.send:disabled { opacity:.6; cursor:default; }
+.after { margin:12px 0 0; text-align:center; font-size:15px; line-height:24px; color:var(--sub); }
+[hidden], html[lang=ko] span[lang=en], html[lang=en] span[lang=ko] { display:none !important; }
+@media (max-width:560px) { .card { padding:20px 18px 24px; } .cats { grid-template-columns:1fr; } .sub { padding-left:12px; } }
+</style>
+</head>
+<body>
+<main>
+<form class="card" id="form">
+  <div class="head">
+    <h1><span lang="ko">오늘의 논문 구독 신청</span><span lang="en">Subscribe to Daily Papers</span></h1>
+    <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en">English</button></div>
+  </div>
+  <p class="lead"><span lang="ko">새로 올라온 arXiv 논문 중 관심사에 맞는 것만 골라, 요약해서 메일로 보내드립니다.</span><span lang="en">We pick the new arXiv papers that match your interests, summarize them, and email them to you.</span></p>
+
+  <div class="field">
+    <label class="name" for="name"><span lang="ko">이름</span><span lang="en">Name</span></label>
+    <input type="text" id="name" name="name" required maxlength="100" autocomplete="name">
+  </div>
+
+  <div class="field">
+    <label class="name" for="email"><span lang="ko">이메일</span><span lang="en">Email</span></label>
+    <input type="email" id="email" name="email" required maxlength="100" autocomplete="email">
+  </div>
+
+  <div class="field">
+    <label class="name" for="org"><span lang="ko">소속</span><span lang="en">Affiliation</span></label>
+    <input type="text" id="org" name="org" required maxlength="100" autocomplete="organization">
+  </div>
+
+  <fieldset>
+    <legend><span lang="ko">분야</span><span lang="en">Fields</span></legend>
+    <p class="help"><span lang="ko">여기서 고른 분야의 새 논문 중에서 찾습니다. 여러 개 고를 수 있습니다.</span><span lang="en">We search new papers in the fields you choose. You can choose more than one.</span></p>
+    <input type="search" id="find" placeholder="분야 검색 (예: 양자, machine learning, cs.LG)" data-placeholder-ko="분야 검색 (예: 양자, machine learning, cs.LG)" data-placeholder-en="Search fields (e.g. quantum, machine learning, cs.LG)" aria-label="분야 검색" data-aria-label-ko="분야 검색" data-aria-label-en="Search fields">
+    <div class="chips" id="chips" aria-live="polite"></div>
+    <div class="box">
+      
+      <details class="group">
+        <summary><span lang="ko">컴퓨터과학 <span class="en">Computer Science</span></span><span lang="en">Computer Science</span></summary>
+        
+        <div class="sub" data-text="컴퓨터과학 computer science  ">
+          
+          <div class="cats">
+            
+            <label class="pick" data-text="cs.ai artificial intelligence"><input type="checkbox" name="categories" value="cs.AI"><span><b>cs.AI</b> Artificial Intelligence</span></label>
+            
+            <label class="pick" data-text="cs.ar hardware architecture"><input type="checkbox" name="categories" value="cs.AR"><span><b>cs.AR</b> Hardware Architecture</span></label>
+            
+            <label class="pick" data-text="cs.cc computational complexity"><input type="checkbox" name="categories" value="cs.CC"><span><b>cs.CC</b> Computational Complexity</span></label>
+            
+            <label class="pick" data-text="cs.ce computational engineering, finance, and science"><input type="checkbox" name="categories" value="cs.CE"><span><b>cs.CE</b> Computational Engineering, Finance, and Science</span></label>
+            
+            <label class="pick" data-text="cs.cg computational geometry"><input type="checkbox" name="categories" value="cs.CG"><span><b>cs.CG</b> Computational Geometry</span></label>
+            
+            <label class="pick" data-text="cs.cl computation and language"><input type="checkbox" name="categories" value="cs.CL"><span><b>cs.CL</b> Computation and Language</span></label>
+            
+            <label class="pick" data-text="cs.cr cryptography and security"><input type="checkbox" name="categories" value="cs.CR"><span><b>cs.CR</b> Cryptography and Security</span></label>
+            
+            <label class="pick" data-text="cs.cv computer vision and pattern recognition"><input type="checkbox" name="categories" value="cs.CV"><span><b>cs.CV</b> Computer Vision and Pattern Recognition</span></label>
+            
+            <label class="pick" data-text="cs.cy computers and society"><input type="checkbox" name="categories" value="cs.CY"><span><b>cs.CY</b> Computers and Society</span></label>
+            
+            <label class="pick" data-text="cs.db databases"><input type="checkbox" name="categories" value="cs.DB"><span><b>cs.DB</b> Databases</span></label>
+            
+            <label class="pick" data-text="cs.dc distributed, parallel, and cluster computing"><input type="checkbox" name="categories" value="cs.DC"><span><b>cs.DC</b> Distributed, Parallel, and Cluster Computing</span></label>
+            
+            <label class="pick" data-text="cs.dl digital libraries"><input type="checkbox" name="categories" value="cs.DL"><span><b>cs.DL</b> Digital Libraries</span></label>
+            
+            <label class="pick" data-text="cs.dm discrete mathematics"><input type="checkbox" name="categories" value="cs.DM"><span><b>cs.DM</b> Discrete Mathematics</span></label>
+            
+            <label class="pick" data-text="cs.ds data structures and algorithms"><input type="checkbox" name="categories" value="cs.DS"><span><b>cs.DS</b> Data Structures and Algorithms</span></label>
+            
+            <label class="pick" data-text="cs.et emerging technologies"><input type="checkbox" name="categories" value="cs.ET"><span><b>cs.ET</b> Emerging Technologies</span></label>
+            
+            <label class="pick" data-text="cs.fl formal languages and automata theory"><input type="checkbox" name="categories" value="cs.FL"><span><b>cs.FL</b> Formal Languages and Automata Theory</span></label>
+            
+            <label class="pick" data-text="cs.gl general literature"><input type="checkbox" name="categories" value="cs.GL"><span><b>cs.GL</b> General Literature</span></label>
+            
+            <label class="pick" data-text="cs.gr graphics"><input type="checkbox" name="categories" value="cs.GR"><span><b>cs.GR</b> Graphics</span></label>
+            
+            <label class="pick" data-text="cs.gt computer science and game theory"><input type="checkbox" name="categories" value="cs.GT"><span><b>cs.GT</b> Computer Science and Game Theory</span></label>
+            
+            <label class="pick" data-text="cs.hc human-computer interaction"><input type="checkbox" name="categories" value="cs.HC"><span><b>cs.HC</b> Human-Computer Interaction</span></label>
+            
+            <label class="pick" data-text="cs.ir information retrieval"><input type="checkbox" name="categories" value="cs.IR"><span><b>cs.IR</b> Information Retrieval</span></label>
+            
+            <label class="pick" data-text="cs.it information theory"><input type="checkbox" name="categories" value="cs.IT"><span><b>cs.IT</b> Information Theory</span></label>
+            
+            <label class="pick" data-text="cs.lg machine learning"><input type="checkbox" name="categories" value="cs.LG"><span><b>cs.LG</b> Machine Learning</span></label>
+            
+            <label class="pick" data-text="cs.lo logic in computer science"><input type="checkbox" name="categories" value="cs.LO"><span><b>cs.LO</b> Logic in Computer Science</span></label>
+            
+            <label class="pick" data-text="cs.ma multiagent systems"><input type="checkbox" name="categories" value="cs.MA"><span><b>cs.MA</b> Multiagent Systems</span></label>
+            
+            <label class="pick" data-text="cs.mm multimedia"><input type="checkbox" name="categories" value="cs.MM"><span><b>cs.MM</b> Multimedia</span></label>
+            
+            <label class="pick" data-text="cs.ms mathematical software"><input type="checkbox" name="categories" value="cs.MS"><span><b>cs.MS</b> Mathematical Software</span></label>
+            
+            <label class="pick" data-text="cs.na numerical analysis"><input type="checkbox" name="categories" value="cs.NA"><span><b>cs.NA</b> Numerical Analysis</span></label>
+            
+            <label class="pick" data-text="cs.ne neural and evolutionary computing"><input type="checkbox" name="categories" value="cs.NE"><span><b>cs.NE</b> Neural and Evolutionary Computing</span></label>
+            
+            <label class="pick" data-text="cs.ni networking and internet architecture"><input type="checkbox" name="categories" value="cs.NI"><span><b>cs.NI</b> Networking and Internet Architecture</span></label>
+            
+            <label class="pick" data-text="cs.oh other computer science"><input type="checkbox" name="categories" value="cs.OH"><span><b>cs.OH</b> Other Computer Science</span></label>
+            
+            <label class="pick" data-text="cs.os operating systems"><input type="checkbox" name="categories" value="cs.OS"><span><b>cs.OS</b> Operating Systems</span></label>
+            
+            <label class="pick" data-text="cs.pf performance"><input type="checkbox" name="categories" value="cs.PF"><span><b>cs.PF</b> Performance</span></label>
+            
+            <label class="pick" data-text="cs.pl programming languages"><input type="checkbox" name="categories" value="cs.PL"><span><b>cs.PL</b> Programming Languages</span></label>
+            
+            <label class="pick" data-text="cs.ro robotics"><input type="checkbox" name="categories" value="cs.RO"><span><b>cs.RO</b> Robotics</span></label>
+            
+            <label class="pick" data-text="cs.sc symbolic computation"><input type="checkbox" name="categories" value="cs.SC"><span><b>cs.SC</b> Symbolic Computation</span></label>
+            
+            <label class="pick" data-text="cs.sd sound"><input type="checkbox" name="categories" value="cs.SD"><span><b>cs.SD</b> Sound</span></label>
+            
+            <label class="pick" data-text="cs.se software engineering"><input type="checkbox" name="categories" value="cs.SE"><span><b>cs.SE</b> Software Engineering</span></label>
+            
+            <label class="pick" data-text="cs.si social and information networks"><input type="checkbox" name="categories" value="cs.SI"><span><b>cs.SI</b> Social and Information Networks</span></label>
+            
+            <label class="pick" data-text="cs.sy systems and control"><input type="checkbox" name="categories" value="cs.SY"><span><b>cs.SY</b> Systems and Control</span></label>
+            
+          </div>
+        </div>
+        
+      </details>
+      
+      <details class="group">
+        <summary><span lang="ko">경제학 <span class="en">Economics</span></span><span lang="en">Economics</span></summary>
+        
+        <div class="sub" data-text="경제학 economics  ">
+          
+          <div class="cats">
+            
+            <label class="pick" data-text="econ.em econometrics"><input type="checkbox" name="categories" value="econ.EM"><span><b>econ.EM</b> Econometrics</span></label>
+            
+            <label class="pick" data-text="econ.gn general economics"><input type="checkbox" name="categories" value="econ.GN"><span><b>econ.GN</b> General Economics</span></label>
+            
+            <label class="pick" data-text="econ.th theoretical economics"><input type="checkbox" name="categories" value="econ.TH"><span><b>econ.TH</b> Theoretical Economics</span></label>
+            
+          </div>
+        </div>
+        
+      </details>
+      
+      <details class="group">
+        <summary><span lang="ko">전기공학·시스템 <span class="en">Electrical Engineering and Systems Science</span></span><span lang="en">Electrical Engineering and Systems Science</span></summary>
+        
+        <div class="sub" data-text="전기공학·시스템 electrical engineering and systems science  ">
+          
+          <div class="cats">
+            
+            <label class="pick" data-text="eess.as audio and speech processing"><input type="checkbox" name="categories" value="eess.AS"><span><b>eess.AS</b> Audio and Speech Processing</span></label>
+            
+            <label class="pick" data-text="eess.iv image and video processing"><input type="checkbox" name="categories" value="eess.IV"><span><b>eess.IV</b> Image and Video Processing</span></label>
+            
+            <label class="pick" data-text="eess.sp signal processing"><input type="checkbox" name="categories" value="eess.SP"><span><b>eess.SP</b> Signal Processing</span></label>
+            
+            <label class="pick" data-text="eess.sy systems and control"><input type="checkbox" name="categories" value="eess.SY"><span><b>eess.SY</b> Systems and Control</span></label>
+            
+          </div>
+        </div>
+        
+      </details>
+      
+      <details class="group">
+        <summary><span lang="ko">수학 <span class="en">Mathematics</span></span><span lang="en">Mathematics</span></summary>
+        
+        <div class="sub" data-text="수학 mathematics  ">
+          
+          <div class="cats">
+            
+            <label class="pick" data-text="math.ac commutative algebra"><input type="checkbox" name="categories" value="math.AC"><span><b>math.AC</b> Commutative Algebra</span></label>
+            
+            <label class="pick" data-text="math.ag algebraic geometry"><input type="checkbox" name="categories" value="math.AG"><span><b>math.AG</b> Algebraic Geometry</span></label>
+            
+            <label class="pick" data-text="math.ap analysis of pdes"><input type="checkbox" name="categories" value="math.AP"><span><b>math.AP</b> Analysis of PDEs</span></label>
+            
+            <label class="pick" data-text="math.at algebraic topology"><input type="checkbox" name="categories" value="math.AT"><span><b>math.AT</b> Algebraic Topology</span></label>
+            
+            <label class="pick" data-text="math.ca classical analysis and odes"><input type="checkbox" name="categories" value="math.CA"><span><b>math.CA</b> Classical Analysis and ODEs</span></label>
+            
+            <label class="pick" data-text="math.co combinatorics"><input type="checkbox" name="categories" value="math.CO"><span><b>math.CO</b> Combinatorics</span></label>
+            
+            <label class="pick" data-text="math.ct category theory"><input type="checkbox" name="categories" value="math.CT"><span><b>math.CT</b> Category Theory</span></label>
+            
+            <label class="pick" data-text="math.cv complex variables"><input type="checkbox" name="categories" value="math.CV"><span><b>math.CV</b> Complex Variables</span></label>
+            
+            <label class="pick" data-text="math.dg differential geometry"><input type="checkbox" name="categories" value="math.DG"><span><b>math.DG</b> Differential Geometry</span></label>
+            
+            <label class="pick" data-text="math.ds dynamical systems"><input type="checkbox" name="categories" value="math.DS"><span><b>math.DS</b> Dynamical Systems</span></label>
+            
+            <label class="pick" data-text="math.fa functional analysis"><input type="checkbox" name="categories" value="math.FA"><span><b>math.FA</b> Functional Analysis</span></label>
+            
+            <label class="pick" data-text="math.gm general mathematics"><input type="checkbox" name="categories" value="math.GM"><span><b>math.GM</b> General Mathematics</span></label>
+            
+            <label class="pick" data-text="math.gn general topology"><input type="checkbox" name="categories" value="math.GN"><span><b>math.GN</b> General Topology</span></label>
+            
+            <label class="pick" data-text="math.gr group theory"><input type="checkbox" name="categories" value="math.GR"><span><b>math.GR</b> Group Theory</span></label>
+            
+            <label class="pick" data-text="math.gt geometric topology"><input type="checkbox" name="categories" value="math.GT"><span><b>math.GT</b> Geometric Topology</span></label>
+            
+            <label class="pick" data-text="math.ho history and overview"><input type="checkbox" name="categories" value="math.HO"><span><b>math.HO</b> History and Overview</span></label>
+            
+            <label class="pick" data-text="math.it information theory"><input type="checkbox" name="categories" value="math.IT"><span><b>math.IT</b> Information Theory</span></label>
+            
+            <label class="pick" data-text="math.kt k-theory and homology"><input type="checkbox" name="categories" value="math.KT"><span><b>math.KT</b> K-Theory and Homology</span></label>
+            
+            <label class="pick" data-text="math.lo logic"><input type="checkbox" name="categories" value="math.LO"><span><b>math.LO</b> Logic</span></label>
+            
+            <label class="pick" data-text="math.mg metric geometry"><input type="checkbox" name="categories" value="math.MG"><span><b>math.MG</b> Metric Geometry</span></label>
+            
+            <label class="pick" data-text="math.mp mathematical physics"><input type="checkbox" name="categories" value="math.MP"><span><b>math.MP</b> Mathematical Physics</span></label>
+            
+            <label class="pick" data-text="math.na numerical analysis"><input type="checkbox" name="categories" value="math.NA"><span><b>math.NA</b> Numerical Analysis</span></label>
+            
+            <label class="pick" data-text="math.nt number theory"><input type="checkbox" name="categories" value="math.NT"><span><b>math.NT</b> Number Theory</span></label>
+            
+            <label class="pick" data-text="math.oa operator algebras"><input type="checkbox" name="categories" value="math.OA"><span><b>math.OA</b> Operator Algebras</span></label>
+            
+            <label class="pick" data-text="math.oc optimization and control"><input type="checkbox" name="categories" value="math.OC"><span><b>math.OC</b> Optimization and Control</span></label>
+            
+            <label class="pick" data-text="math.pr probability"><input type="checkbox" name="categories" value="math.PR"><span><b>math.PR</b> Probability</span></label>
+            
+            <label class="pick" data-text="math.qa quantum algebra"><input type="checkbox" name="categories" value="math.QA"><span><b>math.QA</b> Quantum Algebra</span></label>
+            
+            <label class="pick" data-text="math.ra rings and algebras"><input type="checkbox" name="categories" value="math.RA"><span><b>math.RA</b> Rings and Algebras</span></label>
+            
+            <label class="pick" data-text="math.rt representation theory"><input type="checkbox" name="categories" value="math.RT"><span><b>math.RT</b> Representation Theory</span></label>
+            
+            <label class="pick" data-text="math.sg symplectic geometry"><input type="checkbox" name="categories" value="math.SG"><span><b>math.SG</b> Symplectic Geometry</span></label>
+            
+            <label class="pick" data-text="math.sp spectral theory"><input type="checkbox" name="categories" value="math.SP"><span><b>math.SP</b> Spectral Theory</span></label>
+            
+            <label class="pick" data-text="math.st statistics theory"><input type="checkbox" name="categories" value="math.ST"><span><b>math.ST</b> Statistics Theory</span></label>
+            
+          </div>
+        </div>
+        
+      </details>
+      
+      <details class="group">
+        <summary><span lang="ko">물리학 <span class="en">Physics</span></span><span lang="en">Physics</span></summary>
+        
+        <div class="sub" data-text="물리학 physics 천체물리 astrophysics">
+          <div class="arch"><span lang="ko">천체물리 <span class="en">Astrophysics</span></span><span lang="en">Astrophysics</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="astro-ph.co cosmology and nongalactic astrophysics"><input type="checkbox" name="categories" value="astro-ph.CO"><span><b>astro-ph.CO</b> Cosmology and Nongalactic Astrophysics</span></label>
+            
+            <label class="pick" data-text="astro-ph.ep earth and planetary astrophysics"><input type="checkbox" name="categories" value="astro-ph.EP"><span><b>astro-ph.EP</b> Earth and Planetary Astrophysics</span></label>
+            
+            <label class="pick" data-text="astro-ph.ga astrophysics of galaxies"><input type="checkbox" name="categories" value="astro-ph.GA"><span><b>astro-ph.GA</b> Astrophysics of Galaxies</span></label>
+            
+            <label class="pick" data-text="astro-ph.he high energy astrophysical phenomena"><input type="checkbox" name="categories" value="astro-ph.HE"><span><b>astro-ph.HE</b> High Energy Astrophysical Phenomena</span></label>
+            
+            <label class="pick" data-text="astro-ph.im instrumentation and methods for astrophysics"><input type="checkbox" name="categories" value="astro-ph.IM"><span><b>astro-ph.IM</b> Instrumentation and Methods for Astrophysics</span></label>
+            
+            <label class="pick" data-text="astro-ph.sr solar and stellar astrophysics"><input type="checkbox" name="categories" value="astro-ph.SR"><span><b>astro-ph.SR</b> Solar and Stellar Astrophysics</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 응집물질물리 condensed matter">
+          <div class="arch"><span lang="ko">응집물질물리 <span class="en">Condensed Matter</span></span><span lang="en">Condensed Matter</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="cond-mat.dis-nn disordered systems and neural networks"><input type="checkbox" name="categories" value="cond-mat.dis-nn"><span><b>cond-mat.dis-nn</b> Disordered Systems and Neural Networks</span></label>
+            
+            <label class="pick" data-text="cond-mat.mes-hall mesoscale and nanoscale physics"><input type="checkbox" name="categories" value="cond-mat.mes-hall"><span><b>cond-mat.mes-hall</b> Mesoscale and Nanoscale Physics</span></label>
+            
+            <label class="pick" data-text="cond-mat.mtrl-sci materials science"><input type="checkbox" name="categories" value="cond-mat.mtrl-sci"><span><b>cond-mat.mtrl-sci</b> Materials Science</span></label>
+            
+            <label class="pick" data-text="cond-mat.other other condensed matter"><input type="checkbox" name="categories" value="cond-mat.other"><span><b>cond-mat.other</b> Other Condensed Matter</span></label>
+            
+            <label class="pick" data-text="cond-mat.quant-gas quantum gases"><input type="checkbox" name="categories" value="cond-mat.quant-gas"><span><b>cond-mat.quant-gas</b> Quantum Gases</span></label>
+            
+            <label class="pick" data-text="cond-mat.soft soft condensed matter"><input type="checkbox" name="categories" value="cond-mat.soft"><span><b>cond-mat.soft</b> Soft Condensed Matter</span></label>
+            
+            <label class="pick" data-text="cond-mat.stat-mech statistical mechanics"><input type="checkbox" name="categories" value="cond-mat.stat-mech"><span><b>cond-mat.stat-mech</b> Statistical Mechanics</span></label>
+            
+            <label class="pick" data-text="cond-mat.str-el strongly correlated electrons"><input type="checkbox" name="categories" value="cond-mat.str-el"><span><b>cond-mat.str-el</b> Strongly Correlated Electrons</span></label>
+            
+            <label class="pick" data-text="cond-mat.supr-con superconductivity"><input type="checkbox" name="categories" value="cond-mat.supr-con"><span><b>cond-mat.supr-con</b> Superconductivity</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 일반상대론·양자우주론 general relativity and quantum cosmology">
+          <div class="arch"><span lang="ko">일반상대론·양자우주론 <span class="en">General Relativity and Quantum Cosmology</span></span><span lang="en">General Relativity and Quantum Cosmology</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="gr-qc general relativity and quantum cosmology"><input type="checkbox" name="categories" value="gr-qc"><span><b>gr-qc</b> General Relativity and Quantum Cosmology</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 고에너지물리 실험 high energy physics - experiment">
+          <div class="arch"><span lang="ko">고에너지물리 실험 <span class="en">High Energy Physics - Experiment</span></span><span lang="en">High Energy Physics - Experiment</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="hep-ex high energy physics - experiment"><input type="checkbox" name="categories" value="hep-ex"><span><b>hep-ex</b> High Energy Physics - Experiment</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 고에너지물리 격자 high energy physics - lattice">
+          <div class="arch"><span lang="ko">고에너지물리 격자 <span class="en">High Energy Physics - Lattice</span></span><span lang="en">High Energy Physics - Lattice</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="hep-lat high energy physics - lattice"><input type="checkbox" name="categories" value="hep-lat"><span><b>hep-lat</b> High Energy Physics - Lattice</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 고에너지물리 현상론 high energy physics - phenomenology">
+          <div class="arch"><span lang="ko">고에너지물리 현상론 <span class="en">High Energy Physics - Phenomenology</span></span><span lang="en">High Energy Physics - Phenomenology</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="hep-ph high energy physics - phenomenology"><input type="checkbox" name="categories" value="hep-ph"><span><b>hep-ph</b> High Energy Physics - Phenomenology</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 고에너지물리 이론 high energy physics - theory">
+          <div class="arch"><span lang="ko">고에너지물리 이론 <span class="en">High Energy Physics - Theory</span></span><span lang="en">High Energy Physics - Theory</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="hep-th high energy physics - theory"><input type="checkbox" name="categories" value="hep-th"><span><b>hep-th</b> High Energy Physics - Theory</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 수리물리 mathematical physics">
+          <div class="arch"><span lang="ko">수리물리 <span class="en">Mathematical Physics</span></span><span lang="en">Mathematical Physics</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="math-ph mathematical physics"><input type="checkbox" name="categories" value="math-ph"><span><b>math-ph</b> Mathematical Physics</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 비선형과학 nonlinear sciences">
+          <div class="arch"><span lang="ko">비선형과학 <span class="en">Nonlinear Sciences</span></span><span lang="en">Nonlinear Sciences</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="nlin.ao adaptation and self-organizing systems"><input type="checkbox" name="categories" value="nlin.AO"><span><b>nlin.AO</b> Adaptation and Self-Organizing Systems</span></label>
+            
+            <label class="pick" data-text="nlin.cd chaotic dynamics"><input type="checkbox" name="categories" value="nlin.CD"><span><b>nlin.CD</b> Chaotic Dynamics</span></label>
+            
+            <label class="pick" data-text="nlin.cg cellular automata and lattice gases"><input type="checkbox" name="categories" value="nlin.CG"><span><b>nlin.CG</b> Cellular Automata and Lattice Gases</span></label>
+            
+            <label class="pick" data-text="nlin.ps pattern formation and solitons"><input type="checkbox" name="categories" value="nlin.PS"><span><b>nlin.PS</b> Pattern Formation and Solitons</span></label>
+            
+            <label class="pick" data-text="nlin.si exactly solvable and integrable systems"><input type="checkbox" name="categories" value="nlin.SI"><span><b>nlin.SI</b> Exactly Solvable and Integrable Systems</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 핵물리 실험 nuclear experiment">
+          <div class="arch"><span lang="ko">핵물리 실험 <span class="en">Nuclear Experiment</span></span><span lang="en">Nuclear Experiment</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="nucl-ex nuclear experiment"><input type="checkbox" name="categories" value="nucl-ex"><span><b>nucl-ex</b> Nuclear Experiment</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 핵물리 이론 nuclear theory">
+          <div class="arch"><span lang="ko">핵물리 이론 <span class="en">Nuclear Theory</span></span><span lang="en">Nuclear Theory</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="nucl-th nuclear theory"><input type="checkbox" name="categories" value="nucl-th"><span><b>nucl-th</b> Nuclear Theory</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 물리 일반 physics">
+          <div class="arch"><span lang="ko">물리 일반 <span class="en">Physics</span></span><span lang="en">Physics</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="physics.acc-ph accelerator physics"><input type="checkbox" name="categories" value="physics.acc-ph"><span><b>physics.acc-ph</b> Accelerator Physics</span></label>
+            
+            <label class="pick" data-text="physics.ao-ph atmospheric and oceanic physics"><input type="checkbox" name="categories" value="physics.ao-ph"><span><b>physics.ao-ph</b> Atmospheric and Oceanic Physics</span></label>
+            
+            <label class="pick" data-text="physics.app-ph applied physics"><input type="checkbox" name="categories" value="physics.app-ph"><span><b>physics.app-ph</b> Applied Physics</span></label>
+            
+            <label class="pick" data-text="physics.atm-clus atomic and molecular clusters"><input type="checkbox" name="categories" value="physics.atm-clus"><span><b>physics.atm-clus</b> Atomic and Molecular Clusters</span></label>
+            
+            <label class="pick" data-text="physics.atom-ph atomic physics"><input type="checkbox" name="categories" value="physics.atom-ph"><span><b>physics.atom-ph</b> Atomic Physics</span></label>
+            
+            <label class="pick" data-text="physics.bio-ph biological physics"><input type="checkbox" name="categories" value="physics.bio-ph"><span><b>physics.bio-ph</b> Biological Physics</span></label>
+            
+            <label class="pick" data-text="physics.chem-ph chemical physics"><input type="checkbox" name="categories" value="physics.chem-ph"><span><b>physics.chem-ph</b> Chemical Physics</span></label>
+            
+            <label class="pick" data-text="physics.class-ph classical physics"><input type="checkbox" name="categories" value="physics.class-ph"><span><b>physics.class-ph</b> Classical Physics</span></label>
+            
+            <label class="pick" data-text="physics.comp-ph computational physics"><input type="checkbox" name="categories" value="physics.comp-ph"><span><b>physics.comp-ph</b> Computational Physics</span></label>
+            
+            <label class="pick" data-text="physics.data-an data analysis, statistics and probability"><input type="checkbox" name="categories" value="physics.data-an"><span><b>physics.data-an</b> Data Analysis, Statistics and Probability</span></label>
+            
+            <label class="pick" data-text="physics.ed-ph physics education"><input type="checkbox" name="categories" value="physics.ed-ph"><span><b>physics.ed-ph</b> Physics Education</span></label>
+            
+            <label class="pick" data-text="physics.flu-dyn fluid dynamics"><input type="checkbox" name="categories" value="physics.flu-dyn"><span><b>physics.flu-dyn</b> Fluid Dynamics</span></label>
+            
+            <label class="pick" data-text="physics.gen-ph general physics"><input type="checkbox" name="categories" value="physics.gen-ph"><span><b>physics.gen-ph</b> General Physics</span></label>
+            
+            <label class="pick" data-text="physics.geo-ph geophysics"><input type="checkbox" name="categories" value="physics.geo-ph"><span><b>physics.geo-ph</b> Geophysics</span></label>
+            
+            <label class="pick" data-text="physics.hist-ph history and philosophy of physics"><input type="checkbox" name="categories" value="physics.hist-ph"><span><b>physics.hist-ph</b> History and Philosophy of Physics</span></label>
+            
+            <label class="pick" data-text="physics.ins-det instrumentation and detectors"><input type="checkbox" name="categories" value="physics.ins-det"><span><b>physics.ins-det</b> Instrumentation and Detectors</span></label>
+            
+            <label class="pick" data-text="physics.med-ph medical physics"><input type="checkbox" name="categories" value="physics.med-ph"><span><b>physics.med-ph</b> Medical Physics</span></label>
+            
+            <label class="pick" data-text="physics.optics optics"><input type="checkbox" name="categories" value="physics.optics"><span><b>physics.optics</b> Optics</span></label>
+            
+            <label class="pick" data-text="physics.plasm-ph plasma physics"><input type="checkbox" name="categories" value="physics.plasm-ph"><span><b>physics.plasm-ph</b> Plasma Physics</span></label>
+            
+            <label class="pick" data-text="physics.pop-ph popular physics"><input type="checkbox" name="categories" value="physics.pop-ph"><span><b>physics.pop-ph</b> Popular Physics</span></label>
+            
+            <label class="pick" data-text="physics.soc-ph physics and society"><input type="checkbox" name="categories" value="physics.soc-ph"><span><b>physics.soc-ph</b> Physics and Society</span></label>
+            
+            <label class="pick" data-text="physics.space-ph space physics"><input type="checkbox" name="categories" value="physics.space-ph"><span><b>physics.space-ph</b> Space Physics</span></label>
+            
+          </div>
+        </div>
+        
+        <div class="sub" data-text="물리학 physics 양자물리 quantum physics">
+          <div class="arch"><span lang="ko">양자물리 <span class="en">Quantum Physics</span></span><span lang="en">Quantum Physics</span></div>
+          <div class="cats">
+            
+            <label class="pick" data-text="quant-ph quantum physics"><input type="checkbox" name="categories" value="quant-ph"><span><b>quant-ph</b> Quantum Physics</span></label>
+            
+          </div>
+        </div>
+        
+      </details>
+      
+      <details class="group">
+        <summary><span lang="ko">정량생물학 <span class="en">Quantitative Biology</span></span><span lang="en">Quantitative Biology</span></summary>
+        
+        <div class="sub" data-text="정량생물학 quantitative biology  ">
+          
+          <div class="cats">
+            
+            <label class="pick" data-text="q-bio.bm biomolecules"><input type="checkbox" name="categories" value="q-bio.BM"><span><b>q-bio.BM</b> Biomolecules</span></label>
+            
+            <label class="pick" data-text="q-bio.cb cell behavior"><input type="checkbox" name="categories" value="q-bio.CB"><span><b>q-bio.CB</b> Cell Behavior</span></label>
+            
+            <label class="pick" data-text="q-bio.gn genomics"><input type="checkbox" name="categories" value="q-bio.GN"><span><b>q-bio.GN</b> Genomics</span></label>
+            
+            <label class="pick" data-text="q-bio.mn molecular networks"><input type="checkbox" name="categories" value="q-bio.MN"><span><b>q-bio.MN</b> Molecular Networks</span></label>
+            
+            <label class="pick" data-text="q-bio.nc neurons and cognition"><input type="checkbox" name="categories" value="q-bio.NC"><span><b>q-bio.NC</b> Neurons and Cognition</span></label>
+            
+            <label class="pick" data-text="q-bio.ot other quantitative biology"><input type="checkbox" name="categories" value="q-bio.OT"><span><b>q-bio.OT</b> Other Quantitative Biology</span></label>
+            
+            <label class="pick" data-text="q-bio.pe populations and evolution"><input type="checkbox" name="categories" value="q-bio.PE"><span><b>q-bio.PE</b> Populations and Evolution</span></label>
+            
+            <label class="pick" data-text="q-bio.qm quantitative methods"><input type="checkbox" name="categories" value="q-bio.QM"><span><b>q-bio.QM</b> Quantitative Methods</span></label>
+            
+            <label class="pick" data-text="q-bio.sc subcellular processes"><input type="checkbox" name="categories" value="q-bio.SC"><span><b>q-bio.SC</b> Subcellular Processes</span></label>
+            
+            <label class="pick" data-text="q-bio.to tissues and organs"><input type="checkbox" name="categories" value="q-bio.TO"><span><b>q-bio.TO</b> Tissues and Organs</span></label>
+            
+          </div>
+        </div>
+        
+      </details>
+      
+      <details class="group">
+        <summary><span lang="ko">금융공학 <span class="en">Quantitative Finance</span></span><span lang="en">Quantitative Finance</span></summary>
+        
+        <div class="sub" data-text="금융공학 quantitative finance  ">
+          
+          <div class="cats">
+            
+            <label class="pick" data-text="q-fin.cp computational finance"><input type="checkbox" name="categories" value="q-fin.CP"><span><b>q-fin.CP</b> Computational Finance</span></label>
+            
+            <label class="pick" data-text="q-fin.ec economics"><input type="checkbox" name="categories" value="q-fin.EC"><span><b>q-fin.EC</b> Economics</span></label>
+            
+            <label class="pick" data-text="q-fin.gn general finance"><input type="checkbox" name="categories" value="q-fin.GN"><span><b>q-fin.GN</b> General Finance</span></label>
+            
+            <label class="pick" data-text="q-fin.mf mathematical finance"><input type="checkbox" name="categories" value="q-fin.MF"><span><b>q-fin.MF</b> Mathematical Finance</span></label>
+            
+            <label class="pick" data-text="q-fin.pm portfolio management"><input type="checkbox" name="categories" value="q-fin.PM"><span><b>q-fin.PM</b> Portfolio Management</span></label>
+            
+            <label class="pick" data-text="q-fin.pr pricing of securities"><input type="checkbox" name="categories" value="q-fin.PR"><span><b>q-fin.PR</b> Pricing of Securities</span></label>
+            
+            <label class="pick" data-text="q-fin.rm risk management"><input type="checkbox" name="categories" value="q-fin.RM"><span><b>q-fin.RM</b> Risk Management</span></label>
+            
+            <label class="pick" data-text="q-fin.st statistical finance"><input type="checkbox" name="categories" value="q-fin.ST"><span><b>q-fin.ST</b> Statistical Finance</span></label>
+            
+            <label class="pick" data-text="q-fin.tr trading and market microstructure"><input type="checkbox" name="categories" value="q-fin.TR"><span><b>q-fin.TR</b> Trading and Market Microstructure</span></label>
+            
+          </div>
+        </div>
+        
+      </details>
+      
+      <details class="group">
+        <summary><span lang="ko">통계학 <span class="en">Statistics</span></span><span lang="en">Statistics</span></summary>
+        
+        <div class="sub" data-text="통계학 statistics  ">
+          
+          <div class="cats">
+            
+            <label class="pick" data-text="stat.ap applications"><input type="checkbox" name="categories" value="stat.AP"><span><b>stat.AP</b> Applications</span></label>
+            
+            <label class="pick" data-text="stat.co computation"><input type="checkbox" name="categories" value="stat.CO"><span><b>stat.CO</b> Computation</span></label>
+            
+            <label class="pick" data-text="stat.me methodology"><input type="checkbox" name="categories" value="stat.ME"><span><b>stat.ME</b> Methodology</span></label>
+            
+            <label class="pick" data-text="stat.ml machine learning"><input type="checkbox" name="categories" value="stat.ML"><span><b>stat.ML</b> Machine Learning</span></label>
+            
+            <label class="pick" data-text="stat.ot other statistics"><input type="checkbox" name="categories" value="stat.OT"><span><b>stat.OT</b> Other Statistics</span></label>
+            
+            <label class="pick" data-text="stat.th statistics theory"><input type="checkbox" name="categories" value="stat.TH"><span><b>stat.TH</b> Statistics Theory</span></label>
+            
+          </div>
+        </div>
+        
+      </details>
+      
+    </div>
+    <p class="error" id="none" hidden><span lang="ko">검색 결과가 없습니다.</span><span lang="en">No matching fields.</span></p>
+    <p class="error" id="need" role="alert" hidden><span lang="ko">분야를 하나 이상 골라 주세요.</span><span lang="en">Please choose at least one field.</span></p>
+  </fieldset>
+
+  <div class="field">
+    <label class="name" for="interests"><span lang="ko">관심사</span><span lang="en">Interests</span></label>
+    <p class="help" id="h1"><span lang="ko">받고 싶은 주제를 적어 주세요. 구체적일수록 잘 맞습니다. 맞는 논문이 없는 날에는 없다고 알려드립니다.</span><span lang="en">Describe the topics you want. The more specific, the better the match. If nothing matches on a given day, we will tell you so.</span></p>
+    <textarea id="interests" name="interests" rows="3" maxlength="500" required aria-describedby="h1" placeholder="예: 양자회로의 고전 시뮬레이션, Pauli propagation, quantum machine learning" data-placeholder-ko="예: 양자회로의 고전 시뮬레이션, Pauli propagation, quantum machine learning" data-placeholder-en="e.g. classical simulation of quantum circuits, Pauli propagation, quantum machine learning"></textarea>
+  </div>
+
+  <div class="field">
+    <label class="name" for="exclude"><span lang="ko">제외할 내용</span><span lang="en">Exclude</span> <span class="opt"><span lang="ko">(선택)</span><span lang="en">(optional)</span></span></label>
+    <p class="help" id="h2"><span lang="ko">관심사에 맞더라도 이 내용이 중심인 논문은 보내지 않습니다.</span><span lang="en">Papers mainly about these topics are left out, even if they match your interests.</span></p>
+    <textarea id="exclude" name="exclude" rows="2" maxlength="500" aria-describedby="h2" placeholder="예: 오류정정 디코딩, 양자화학 응용" data-placeholder-ko="예: 오류정정 디코딩, 양자화학 응용" data-placeholder-en="e.g. error-correction decoding, quantum chemistry applications"></textarea>
+  </div>
+
+  <fieldset>
+    <legend><span lang="ko">요약 언어</span><span lang="en">Summary language</span></legend>
+    <div class="row">
+      <label><input type="radio" name="lang" value="ko" checked>한국어</label>
+      <label><input type="radio" name="lang" value="en">English</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span lang="ko">받는 때</span><span lang="en">Delivery</span> <span class="opt"><span lang="ko">(KST, 한국 시간 기준)</span><span lang="en">(KST, Korea Standard Time, UTC+9)</span></span></legend>
+    <p class="help"><span lang="ko">arXiv는 한국 기준 오후 2시마다 업데이트됩니다.</span><span lang="en">arXiv posts new papers on weekdays at around 2 p.m. KST.</span></p>
+    <div class="row">
+      <label><input type="radio" name="every" value="day" checked><span lang="ko">새 논문이 올라올 때마다</span><span lang="en">Whenever new papers are posted</span></label>
+      <label><input type="radio" name="every" value="week"><span lang="ko">일주일에 한 번 모아서</span><span lang="en">Once a week</span></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <select name="weekday" id="weekday" aria-label="받을 요일" data-aria-label-ko="받을 요일" data-aria-label-en="Day of the week" hidden><option value="0" data-ko="월요일" data-en="Monday">월요일</option><option value="1" data-ko="화요일" data-en="Tuesday">화요일</option><option value="2" data-ko="수요일" data-en="Wednesday">수요일</option><option value="3" data-ko="목요일" data-en="Thursday">목요일</option><option value="4" data-ko="금요일" data-en="Friday">금요일</option><option value="5" data-ko="토요일" data-en="Saturday">토요일</option><option value="6" data-ko="일요일" data-en="Sunday">일요일</option></select>
+      <div class="time">
+        <select name="hour" aria-label="받을 시 (KST)" data-aria-label-ko="받을 시 (KST)" data-aria-label-en="Hour (KST)"><option>00</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option selected>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option></select>
+        :
+        <select name="minute" aria-label="받을 분" data-aria-label-ko="받을 분" data-aria-label-en="Minute"><option>00</option><option>05</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option><option>55</option></select>
+        KST
+      </div>
+    </div>
+  </fieldset>
+
+  <p class="error" id="failed" role="alert" hidden><span lang="ko">신청을 보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.</span><span lang="en">Your request could not be sent. Please try again in a moment.</span></p>
+  <button class="send"><span lang="ko">구독 신청</span><span lang="en">Subscribe</span></button>
+  <p class="after"><span lang="ko">관리자가 승인하면 메일이 시작됩니다.</span><span lang="en">Emails start once an administrator approves your request.</span></p>
+</form>
+
+<div class="card" id="done" tabindex="-1" hidden>
+  <div class="head"><h1><span lang="ko">신청을 받았습니다</span><span lang="en">Request received</span></h1></div>
+  <p class="lead"><span lang="ko">관리자가 승인하면 <b class="to"></b>로 메일이 시작됩니다.</span><span lang="en">Emails to <b class="to"></b> start once an administrator approves your request.</span></p>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), boxes = [...document.querySelectorAll('[name=categories]')];
+const chips = () => {
+  $('chips').replaceChildren(...boxes.filter(b => b.checked).map(b => {
+    const c = document.createElement('button');
+    c.type = 'button'; c.textContent = b.value + ' ×'; c.setAttribute('aria-label', b.value + (document.documentElement.lang === 'ko' ? ' 빼기' : ' remove'));
+    c.onclick = () => { b.checked = false; chips(); };
+    return c;
+  }));
+  if (boxes.some(b => b.checked)) $('need').hidden = true;
+};
+boxes.forEach(b => b.onchange = chips);
+$('find').oninput = () => {
+  const q = $('find').value.trim().toLowerCase();
+  let any = false;
+  document.querySelectorAll('.group').forEach(g => {
+    g.querySelectorAll('.sub').forEach(s => {
+      const whole = s.dataset.text.includes(q);
+      s.querySelectorAll('.pick').forEach(p => p.hidden = !(whole || p.dataset.text.includes(q)));
+      s.hidden = !s.querySelector('.pick:not([hidden])');
+    });
+    g.hidden = !g.querySelector('.sub:not([hidden])');
+    g.open = !!q && !g.hidden;
+    any = any || !g.hidden;
+  });
+  $('none').hidden = any;
+};
+$('find').onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); };
+document.querySelectorAll('[name=every]').forEach(r => r.onchange = () => { $('weekday').hidden = r.value !== 'week'; });
+$('form').onsubmit = (e) => {
+  e.preventDefault();
+  if (!boxes.some(b => b.checked)) { $('need').hidden = false; $('find').focus(); return; }
+  const f = new FormData($('form')), d = Object.fromEntries(f), button = document.querySelector('.send');
+  d.categories = f.getAll('categories');
+  d.send_time = d.hour + ':' + d.minute;
+  const done = () => {
+    document.querySelectorAll('.to').forEach(b => b.textContent = d.email);
+    $('form').hidden = true; $('done').hidden = false; $('done').focus();
+  };
+  button.disabled = true; $('failed').hidden = true;
+  // credentials를 빼면 브라우저에 로그인된 구글 계정과 무관하게 작동한다
+  fetch("https://script.google.com/macros/s/AKfycbzCk5Mk5aXvXUWDFMBTGCmjdqXkoVfCE6_JGvF8OexgSQMiGGFcYp_P8Rhs95pHh9KP/exec", { method: 'POST', credentials: 'omit', body: JSON.stringify({ ...d, action: 'subscribe' }) })
+    .then(r => r.json()).then(r => { if (!r.ok) throw r.error; done(); })
+    .catch(() => { button.disabled = false; $('failed').hidden = false; });
+  
+};
+const setLang = (l) => {
+  document.documentElement.lang = l;
+  document.title = l === 'ko' ? '오늘의 논문 구독 신청' : 'Subscribe to Daily Papers';
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  for (const a of ['placeholder', 'aria-label'])
+    document.querySelectorAll(`[data-${a}-${l}]`).forEach(e => e.setAttribute(a, e.getAttribute(`data-${a}-${l}`)));
+  document.querySelectorAll('#weekday option').forEach(o => o.textContent = o.dataset[l]);
+  document.querySelector(`[name=lang][value=${l}]`).checked = true;  // 요약 언어도 화면 언어를 따라가고, 이후 따로 바꿀 수 있다
+  chips();
+};
+document.querySelectorAll('.langs button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setLang('ko');
+</script>
+</body>
+</html>

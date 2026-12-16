@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>구독 해지 / Unsubscribe</title>
+<style>
+body { margin:0; padding:48px 8px; background:#e9edee; color:#1b1f23; font:16px/28px Pretendard,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Noto Sans KR','Noto Sans CJK KR',sans-serif; word-break:keep-all; }
+main { max-width:480px; margin:0 auto; box-sizing:border-box; background:#fff; border:1px solid #cbd2d6; border-radius:12px; padding:28px 32px 32px; }
+p { margin:0; }
+button { width:100%; margin-top:20px; border:0; border-radius:8px; padding:12px; background:#1c5b4a; color:#fff; font:inherit; font-weight:bold; cursor:pointer; }
+button:hover { background:#154638; }
+button:disabled { opacity:.6; cursor:default; }
+button:focus-visible { outline:2px solid #1c5b4a; outline-offset:2px; }
+</style>
+</head>
+<body>
+<main>
+<p id="msg" role="status">메일을 그만 받으시겠어요?<br>Stop receiving these emails?</p>
+<button id="go">구독 해지 / Unsubscribe</button>
+</main>
+<script>
+// 메일 프로그램이 링크를 미리 열어 봐도 해지되지 않도록, 버튼을 눌러야 해지한다
+const msg = document.getElementById('msg'), go = document.getElementById('go');
+go.onclick = async () => {
+  go.disabled = true;
+  try {
+    const r = await fetch("https://script.google.com/macros/s/AKfycbzCk5Mk5aXvXUWDFMBTGCmjdqXkoVfCE6_JGvF8OexgSQMiGGFcYp_P8Rhs95pHh9KP/exec", { method: 'POST', credentials: 'omit', body: JSON.stringify({ action: 'unsubscribe', code: location.hash.slice(1) }) });
+    if (!(await r.json()).ok) throw 0;
+    go.remove();
+    msg.innerHTML = '해지했습니다.<br>You are unsubscribed.';
+  } catch {
+    go.disabled = false;
+    msg.innerHTML = '해지하지 못했습니다. 잠시 뒤 다시 눌러 주세요.<br>Something went wrong. Please try again in a moment.';
+  }
+};
+</script>
+</body>
+</html>
