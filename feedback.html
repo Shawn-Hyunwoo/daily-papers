@@ -11,8 +11,9 @@ body { margin:0; background:#e9edee; color:var(--ink); font:16px/28px Pretendard
 main { max-width:720px; margin:0 auto; padding:24px 8px 56px; }
 .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:28px 32px 32px; }
 h1 { margin:0; padding:0 0 12px; border-bottom:2px solid var(--ink); font-size:24px; line-height:32px; }
+h2 { margin:32px 0 0; font-size:18px; line-height:28px; color:var(--accent); }
 p { margin:16px 0 0; }
-ol { list-style:none; margin:12px 0 0; padding:0; }
+ol { list-style:none; margin:0; padding:0; }
 li { display:flex; align-items:center; justify-content:space-between; gap:8px 24px; padding:16px 0; border-bottom:1px solid var(--line); }
 li a { color:inherit; text-decoration:none; line-height:24px; }
 li a:hover { text-decoration:underline; }
@@ -37,7 +38,8 @@ li a:hover { text-decoration:underline; }
 <form class="card" id="form" hidden>
   <h1><span lang="ko">추천은 어떠셨나요?</span><span lang="en">How were these papers?</span></h1>
   <p><span lang="ko"><b>모두 고르지 않아도 됩니다.</b> 눈에 띄는 논문 한두 편만 표시하셔도 도움이 됩니다. 고르지 않은 논문은 추천에 영향을 주지 않습니다.</span><span lang="en"><b>You don't have to mark every paper.</b> Even one or two help. Papers you leave unmarked do not affect your picks.</span></p>
-  <ol id="list"></ol>
+  <div id="main"><h2><span lang="ko">요약해 드린 논문</span><span lang="en">Summarized papers</span></h2><ol></ol></div>
+  <div id="extra"><h2><span lang="ko">제목만 보내드린 논문</span><span lang="en">Papers listed by title only</span></h2><ol></ol></div>
   <p class="error" id="none" role="alert" hidden><span lang="ko">논문을 하나 이상 표시해 주세요.</span><span lang="en">Please mark at least one paper.</span></p>
   <p class="error" id="failed" role="alert" hidden><span lang="ko">제출하지 못했습니다. 잠시 뒤 다시 눌러 주세요.</span><span lang="en">Your answers could not be sent. Please try again in a moment.</span></p>
   <button class="send"></button>
@@ -69,7 +71,7 @@ call({ action: 'papers' }).then(({ papers, yes, no }) => {
   yes.forEach(id => votes[id] = 1);
   no.forEach(id => votes[id] = 0);
   if (clicked && papers.some(([id]) => id === clicked)) votes[clicked] = +(value === '1');
-  papers.forEach(([id, title]) => {
+  papers.forEach(([id, title, extra]) => {
     const li = document.createElement('li'), a = document.createElement('a'), box = document.createElement('div');
     a.href = 'https://arxiv.org/abs/' + id; a.target = '_blank'; a.rel = 'noopener'; a.textContent = title;
     box.className = 'vote'; box.role = 'group'; box.ariaLabel = title;
@@ -82,8 +84,9 @@ call({ action: 'papers' }).then(({ papers, yes, no }) => {
     });
     draw();
     li.append(a, box);
-    $('list').append(li);
+    document.querySelector(extra ? '#extra ol' : '#main ol').append(li);
   });
+  for (const id of ['main', 'extra']) $(id).hidden = !$(id).querySelector('li');
   count();
   $('wait').hidden = true; $('form').hidden = false;
 }).catch(() => { $('wait').hidden = true; $('lost').hidden = false; });
