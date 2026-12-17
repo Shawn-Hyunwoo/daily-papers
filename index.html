@@ -30,6 +30,9 @@ select { width:auto; }
 input[type=checkbox], input[type=radio] { width:18px; height:18px; margin:5px 8px 5px 0; flex:none; accent-color:var(--accent); }
 :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .box { margin-top:8px; border:1px solid var(--line); border-radius:8px; }
+.site { margin-top:24px; }
+.site[hidden] { display:none; }
+.site-name { font-size:18px; line-height:28px; font-weight:bold; color:var(--accent); }
 .group + .group { border-top:1px solid var(--line); }
 .group > summary { padding:10px 12px; cursor:pointer; font-weight:bold; }
 .group > summary .en, .arch .en { font-weight:normal; color:var(--sub); }
@@ -81,12 +84,16 @@ label.pick b { font-weight:bold; }
     <p class="help"><span lang="ko">여기서 고른 분야의 새 논문 중에서 찾습니다. 여러 개 고를 수 있습니다.</span><span lang="en">We search new papers in the fields you choose. You can choose more than one.</span></p>
     <input type="search" id="find" placeholder="분야 검색 (예: 양자, machine learning, cs.LG)" data-placeholder-ko="분야 검색 (예: 양자, machine learning, cs.LG)" data-placeholder-en="Search fields (e.g. quantum, machine learning, cs.LG)" aria-label="분야 검색" data-aria-label-ko="분야 검색" data-aria-label-en="Search fields">
     <div class="chips" id="chips" aria-live="polite"></div>
+    
+    <div class="site">
+    <div class="site-name">arXiv</div>
+    <p class="help"><span lang="ko">물리, 수학, 컴퓨터과학 등 여러 분야의 공개 논문 저장소</span><span lang="en">Open archive for physics, math, computer science, and more</span></p>
     <div class="box">
       
       <details class="group">
         <summary><span lang="ko">컴퓨터과학 <span class="en">Computer Science</span></span><span lang="en">Computer Science</span></summary>
         
-        <div class="sub" data-text="컴퓨터과학 computer science  ">
+        <div class="sub" data-text="arxiv 컴퓨터과학 computer science  ">
           
           <div class="cats">
             
@@ -178,7 +185,7 @@ label.pick b { font-weight:bold; }
       <details class="group">
         <summary><span lang="ko">경제학 <span class="en">Economics</span></span><span lang="en">Economics</span></summary>
         
-        <div class="sub" data-text="경제학 economics  ">
+        <div class="sub" data-text="arxiv 경제학 economics  ">
           
           <div class="cats">
             
@@ -196,7 +203,7 @@ label.pick b { font-weight:bold; }
       <details class="group">
         <summary><span lang="ko">전기공학·시스템 <span class="en">Electrical Engineering and Systems Science</span></span><span lang="en">Electrical Engineering and Systems Science</span></summary>
         
-        <div class="sub" data-text="전기공학·시스템 electrical engineering and systems science  ">
+        <div class="sub" data-text="arxiv 전기공학·시스템 electrical engineering and systems science  ">
           
           <div class="cats">
             
@@ -216,7 +223,7 @@ label.pick b { font-weight:bold; }
       <details class="group">
         <summary><span lang="ko">수학 <span class="en">Mathematics</span></span><span lang="en">Mathematics</span></summary>
         
-        <div class="sub" data-text="수학 mathematics  ">
+        <div class="sub" data-text="arxiv 수학 mathematics  ">
           
           <div class="cats">
             
@@ -292,7 +299,7 @@ label.pick b { font-weight:bold; }
       <details class="group">
         <summary><span lang="ko">물리학 <span class="en">Physics</span></span><span lang="en">Physics</span></summary>
         
-        <div class="sub" data-text="물리학 physics 천체물리 astrophysics">
+        <div class="sub" data-text="arxiv 물리학 physics 천체물리 astrophysics">
           <div class="arch"><span lang="ko">천체물리 <span class="en">Astrophysics</span></span><span lang="en">Astrophysics</span></div>
           <div class="cats">
             
@@ -311,7 +318,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 응집물질물리 condensed matter">
+        <div class="sub" data-text="arxiv 물리학 physics 응집물질물리 condensed matter">
           <div class="arch"><span lang="ko">응집물질물리 <span class="en">Condensed Matter</span></span><span lang="en">Condensed Matter</span></div>
           <div class="cats">
             
@@ -336,7 +343,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 일반상대론·양자우주론 general relativity and quantum cosmology">
+        <div class="sub" data-text="arxiv 물리학 physics 일반상대론·양자우주론 general relativity and quantum cosmology">
           <div class="arch"><span lang="ko">일반상대론·양자우주론 <span class="en">General Relativity and Quantum Cosmology</span></span><span lang="en">General Relativity and Quantum Cosmology</span></div>
           <div class="cats">
             
@@ -345,7 +352,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 고에너지물리 실험 high energy physics - experiment">
+        <div class="sub" data-text="arxiv 물리학 physics 고에너지물리 실험 high energy physics - experiment">
           <div class="arch"><span lang="ko">고에너지물리 실험 <span class="en">High Energy Physics - Experiment</span></span><span lang="en">High Energy Physics - Experiment</span></div>
           <div class="cats">
             
@@ -354,7 +361,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 고에너지물리 격자 high energy physics - lattice">
+        <div class="sub" data-text="arxiv 물리학 physics 고에너지물리 격자 high energy physics - lattice">
           <div class="arch"><span lang="ko">고에너지물리 격자 <span class="en">High Energy Physics - Lattice</span></span><span lang="en">High Energy Physics - Lattice</span></div>
           <div class="cats">
             
@@ -363,7 +370,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 고에너지물리 현상론 high energy physics - phenomenology">
+        <div class="sub" data-text="arxiv 물리학 physics 고에너지물리 현상론 high energy physics - phenomenology">
           <div class="arch"><span lang="ko">고에너지물리 현상론 <span class="en">High Energy Physics - Phenomenology</span></span><span lang="en">High Energy Physics - Phenomenology</span></div>
           <div class="cats">
             
@@ -372,7 +379,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 고에너지물리 이론 high energy physics - theory">
+        <div class="sub" data-text="arxiv 물리학 physics 고에너지물리 이론 high energy physics - theory">
           <div class="arch"><span lang="ko">고에너지물리 이론 <span class="en">High Energy Physics - Theory</span></span><span lang="en">High Energy Physics - Theory</span></div>
           <div class="cats">
             
@@ -381,7 +388,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 수리물리 mathematical physics">
+        <div class="sub" data-text="arxiv 물리학 physics 수리물리 mathematical physics">
           <div class="arch"><span lang="ko">수리물리 <span class="en">Mathematical Physics</span></span><span lang="en">Mathematical Physics</span></div>
           <div class="cats">
             
@@ -390,7 +397,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 비선형과학 nonlinear sciences">
+        <div class="sub" data-text="arxiv 물리학 physics 비선형과학 nonlinear sciences">
           <div class="arch"><span lang="ko">비선형과학 <span class="en">Nonlinear Sciences</span></span><span lang="en">Nonlinear Sciences</span></div>
           <div class="cats">
             
@@ -407,7 +414,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 핵물리 실험 nuclear experiment">
+        <div class="sub" data-text="arxiv 물리학 physics 핵물리 실험 nuclear experiment">
           <div class="arch"><span lang="ko">핵물리 실험 <span class="en">Nuclear Experiment</span></span><span lang="en">Nuclear Experiment</span></div>
           <div class="cats">
             
@@ -416,7 +423,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 핵물리 이론 nuclear theory">
+        <div class="sub" data-text="arxiv 물리학 physics 핵물리 이론 nuclear theory">
           <div class="arch"><span lang="ko">핵물리 이론 <span class="en">Nuclear Theory</span></span><span lang="en">Nuclear Theory</span></div>
           <div class="cats">
             
@@ -425,7 +432,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 물리 일반 physics">
+        <div class="sub" data-text="arxiv 물리학 physics 물리 일반 physics">
           <div class="arch"><span lang="ko">물리 일반 <span class="en">Physics</span></span><span lang="en">Physics</span></div>
           <div class="cats">
             
@@ -476,7 +483,7 @@ label.pick b { font-weight:bold; }
           </div>
         </div>
         
-        <div class="sub" data-text="물리학 physics 양자물리 quantum physics">
+        <div class="sub" data-text="arxiv 물리학 physics 양자물리 quantum physics">
           <div class="arch"><span lang="ko">양자물리 <span class="en">Quantum Physics</span></span><span lang="en">Quantum Physics</span></div>
           <div class="cats">
             
@@ -490,7 +497,7 @@ label.pick b { font-weight:bold; }
       <details class="group">
         <summary><span lang="ko">정량생물학 <span class="en">Quantitative Biology</span></span><span lang="en">Quantitative Biology</span></summary>
         
-        <div class="sub" data-text="정량생물학 quantitative biology  ">
+        <div class="sub" data-text="arxiv 정량생물학 quantitative biology  ">
           
           <div class="cats">
             
@@ -522,7 +529,7 @@ label.pick b { font-weight:bold; }
       <details class="group">
         <summary><span lang="ko">금융공학 <span class="en">Quantitative Finance</span></span><span lang="en">Quantitative Finance</span></summary>
         
-        <div class="sub" data-text="금융공학 quantitative finance  ">
+        <div class="sub" data-text="arxiv 금융공학 quantitative finance  ">
           
           <div class="cats">
             
@@ -552,7 +559,7 @@ label.pick b { font-weight:bold; }
       <details class="group">
         <summary><span lang="ko">통계학 <span class="en">Statistics</span></span><span lang="en">Statistics</span></summary>
         
-        <div class="sub" data-text="통계학 statistics  ">
+        <div class="sub" data-text="arxiv 통계학 statistics  ">
           
           <div class="cats">
             
@@ -573,14 +580,34 @@ label.pick b { font-weight:bold; }
         
       </details>
       
+    </div>
+    </div>
+    
+    <div class="site">
+    <div class="site-name">IACR ePrint</div>
+    <p class="help"><span lang="ko">암호·보안 분야의 공개 논문 저장소. 초록만 읽고 요약합니다.</span><span lang="en">Open archive for cryptology. Summaries are based on abstracts only.</span></p>
+    <div class="box">
+      
       <details class="group">
-        <summary><span lang="ko">암호학 (IACR ePrint) <span class="en">Cryptology (IACR ePrint)</span></span><span lang="en">Cryptology (IACR ePrint)</span></summary>
+        <summary><span lang="ko">암호학 <span class="en">Cryptology</span></span><span lang="en">Cryptology</span></summary>
         
-        <div class="sub" data-text="암호학 (iacr eprint) cryptology (iacr eprint)  ">
+        <div class="sub" data-text="iacr eprint 암호학 cryptology  ">
           
           <div class="cats">
             
-            <label class="pick" data-text="eprint cryptology eprint archive"><input type="checkbox" name="categories" value="eprint"><span><b>eprint</b> Cryptology ePrint Archive</span></label>
+            <label class="pick" data-text="eprint.applications applications"><input type="checkbox" name="categories" value="eprint.APPLICATIONS" data-name="ePrint: Applications"><span>Applications</span></label>
+            
+            <label class="pick" data-text="eprint.protocols cryptographic protocols"><input type="checkbox" name="categories" value="eprint.PROTOCOLS" data-name="ePrint: Cryptographic protocols"><span>Cryptographic protocols</span></label>
+            
+            <label class="pick" data-text="eprint.foundations foundations"><input type="checkbox" name="categories" value="eprint.FOUNDATIONS" data-name="ePrint: Foundations"><span>Foundations</span></label>
+            
+            <label class="pick" data-text="eprint.implementation implementation"><input type="checkbox" name="categories" value="eprint.IMPLEMENTATION" data-name="ePrint: Implementation"><span>Implementation</span></label>
+            
+            <label class="pick" data-text="eprint.secretkey secret-key cryptography"><input type="checkbox" name="categories" value="eprint.SECRETKEY" data-name="ePrint: Secret-key cryptography"><span>Secret-key cryptography</span></label>
+            
+            <label class="pick" data-text="eprint.publickey public-key cryptography"><input type="checkbox" name="categories" value="eprint.PUBLICKEY" data-name="ePrint: Public-key cryptography"><span>Public-key cryptography</span></label>
+            
+            <label class="pick" data-text="eprint.attacks attacks and cryptanalysis"><input type="checkbox" name="categories" value="eprint.ATTACKS" data-name="ePrint: Attacks and cryptanalysis"><span>Attacks and cryptanalysis</span></label>
             
           </div>
         </div>
@@ -588,6 +615,8 @@ label.pick b { font-weight:bold; }
       </details>
       
     </div>
+    </div>
+    
     <p class="error" id="none" hidden><span lang="ko">검색 결과가 없습니다.</span><span lang="en">No matching fields.</span></p>
     <p class="error" id="need" role="alert" hidden><span lang="ko">분야를 하나 이상 골라 주세요.</span><span lang="en">Please choose at least one field.</span></p>
   </fieldset>
@@ -645,7 +674,8 @@ const $ = (id) => document.getElementById(id), boxes = [...document.querySelecto
 const chips = () => {
   $('chips').replaceChildren(...boxes.filter(b => b.checked).map(b => {
     const c = document.createElement('button');
-    c.type = 'button'; c.textContent = b.value + ' ×'; c.setAttribute('aria-label', b.value + (document.documentElement.lang === 'ko' ? ' 빼기' : ' remove'));
+    c.type = 'button'; const name = b.dataset.name || b.value;
+    c.textContent = name + ' ×'; c.setAttribute('aria-label', name + (document.documentElement.lang === 'ko' ? ' 빼기' : ' remove'));
     c.onclick = () => { b.checked = false; chips(); };
     return c;
   }));
@@ -665,6 +695,7 @@ $('find').oninput = () => {
     g.open = !!q && !g.hidden;
     any = any || !g.hidden;
   });
+  document.querySelectorAll('.site').forEach(s => s.hidden = !s.querySelector('.group:not([hidden])'));
   $('none').hidden = any;
 };
 $('find').onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); };
