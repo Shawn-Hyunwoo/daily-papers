@@ -73,7 +73,7 @@ call({ action: 'papers' }).then(({ papers, yes, no }) => {
   if (clicked && papers.some(([id]) => id === clicked)) votes[clicked] = +(value === '1');
   papers.forEach(([id, title, extra]) => {
     const li = document.createElement('li'), a = document.createElement('a'), box = document.createElement('div');
-    a.href = 'https://arxiv.org/abs/' + id; a.target = '_blank'; a.rel = 'noopener'; a.textContent = title;
+    a.href = id.startsWith('eprint-') ? 'https://eprint.iacr.org/' + id.slice(7).replace('-', '/') : 'https://arxiv.org/abs/' + id; a.target = '_blank'; a.rel = 'noopener'; a.textContent = title;
     box.className = 'vote'; box.role = 'group'; box.ariaLabel = title;
     const draw = () => [...box.children].forEach((b, i) => b.setAttribute('aria-pressed', votes[id] === 1 - i));
     [['관심 있음', 'Interested'], ['관심 없음', 'Not interested']].forEach((text, i) => {
