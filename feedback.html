@@ -25,6 +25,10 @@ li a:hover { text-decoration:underline; }
 .send { width:100%; margin-top:28px; border:0; border-radius:8px; padding:12px; background:var(--accent); color:#fff; font:inherit; font-weight:bold; cursor:pointer; }
 .send:hover { background:#6e1414; }
 .send:disabled { opacity:.6; cursor:default; }
+.name { display:block; margin:32px 0 0; font-size:18px; line-height:28px; font-weight:bold; color:var(--accent); }
+.opt { font-weight:normal; font-size:16px; color:var(--sub); }
+.help { margin:0 0 8px; font-size:15px; line-height:24px; color:var(--sub); }
+textarea { display:block; width:100%; border:1px solid #8b959d; border-radius:8px; padding:8px 12px; background:#fff; color:inherit; font:inherit; resize:vertical; }
 .error { color:#a3262a; }
 .after { margin:12px 0 0; text-align:center; font-size:15px; line-height:24px; color:var(--sub); }
 [hidden], html[lang=ko] span[lang=en], html[lang=en] span[lang=ko] { display:none !important; }
@@ -40,14 +44,17 @@ li a:hover { text-decoration:underline; }
   <p><span lang="ko"><b>모두 고르지 않아도 됩니다.</b> 눈에 띄는 논문 한두 편만 표시하셔도 도움이 됩니다. 고르지 않은 논문은 추천에 영향을 주지 않습니다.</span><span lang="en"><b>You don't have to mark every paper.</b> Even one or two help. Papers you leave unmarked do not affect your picks.</span></p>
   <div id="main"><h2><span lang="ko">요약해 드린 논문</span><span lang="en">Summarized papers</span></h2><ol></ol></div>
   <div id="extra"><h2><span lang="ko">제목만 보내드린 논문</span><span lang="en">Papers listed by title only</span></h2><ol></ol></div>
-  <p class="error" id="none" role="alert" hidden><span lang="ko">논문을 하나 이상 표시해 주세요.</span><span lang="en">Please mark at least one paper.</span></p>
+  <label class="name" for="note"><span lang="ko">서비스에 바라는 점</span><span lang="en">Anything we should improve?</span> <span class="opt"><span lang="ko">(선택)</span><span lang="en">(optional)</span></span></label>
+  <p class="help" id="h"><span lang="ko">불편한 점, 있었으면 하는 기능, 메일의 글씨나 구성까지 무엇이든 적어 주세요.</span><span lang="en">Anything that bothers you, a feature you would like, or the look of the email. All of it is welcome.</span></p>
+  <textarea id="note" rows="3" maxlength="1000" aria-describedby="h"></textarea>
+  <p class="error" id="none" role="alert" hidden><span lang="ko">논문을 표시하거나 의견을 적어 주세요.</span><span lang="en">Please mark a paper or write a comment.</span></p>
   <p class="error" id="failed" role="alert" hidden><span lang="ko">제출하지 못했습니다. 잠시 뒤 다시 눌러 주세요.</span><span lang="en">Your answers could not be sent. Please try again in a moment.</span></p>
   <button class="send"></button>
-  <div class="after"><span lang="ko">표시한 내용은 추천에만 쓰이며 관리자가 볼 수 있습니다.</span><span lang="en">Your answers are used only for picking papers. The administrator can see them.</span></div>
+  <div class="after"><span lang="ko">표시한 내용은 추천에, 의견은 서비스를 고치는 데 쓰이며 관리자가 봅니다.</span><span lang="en">Your marks are used for picking papers and your comment for improving the service. The administrator can see both.</span></div>
 </form>
 <div class="card" id="done" tabindex="-1" hidden>
   <h1><span lang="ko">제출했습니다</span><span lang="en">Submitted</span></h1>
-  <p><span lang="ko">감사합니다. 다음 추천부터 반영합니다. 바꾸고 싶으면 메일의 링크를 다시 눌러 제출하면 됩니다.</span><span lang="en">Thank you. We will use your answers from the next picks on. To change them, open a link in the email and submit again.</span></p>
+  <p><span lang="ko">감사합니다. 표시하신 내용은 다음 추천부터 반영합니다. 바꾸고 싶으면 메일의 링크를 다시 눌러 제출하면 됩니다.</span><span lang="en">Thank you. We will use your marks from the next picks on. To change them, open a link in the email and submit again.</span></p>
 </div>
 </main>
 <script>
@@ -93,10 +100,11 @@ call({ action: 'papers' }).then(({ papers, yes, no }) => {
 $('form').onsubmit = async (e) => {
   e.preventDefault();
   const pick = (v) => Object.keys(votes).filter(id => votes[id] === v), button = document.querySelector('.send');
-  if (!before && !Object.keys(votes).length) { $('none').hidden = false; return; }
+  const note = $('note').value.trim();
+  if (!before && !Object.keys(votes).length && !note) { $('none').hidden = false; return; }
   button.disabled = true; $('failed').hidden = true;
   try {
-    await call({ action: 'feedback', yes: pick(1), no: pick(0) });
+    await call({ action: 'feedback', yes: pick(1), no: pick(0), note });
     $('form').hidden = true; $('done').hidden = false; $('done').focus();
   } catch { button.disabled = false; $('failed').hidden = false; }
 };
