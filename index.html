@@ -51,6 +51,7 @@ label.pick b { font-weight:bold; }
 .send:hover { background:#6e1414; }
 .send:disabled { opacity:.6; cursor:default; }
 .after { margin:12px 0 0; text-align:center; font-size:15px; line-height:24px; color:var(--sub); }
+.after a { color:var(--sub); }
 [hidden], html[lang=ko] span[lang=en], html[lang=en] span[lang=ko] { display:none !important; }
 @media (max-width:560px) { .card { padding:20px 18px 24px; } .cats { grid-template-columns:1fr; } .sub { padding-left:12px; } }
 </style>
@@ -661,7 +662,7 @@ label.pick b { font-weight:bold; }
 
   <p class="error" id="failed" role="alert" hidden><span lang="ko">신청을 보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.</span><span lang="en">Your request could not be sent. Please try again in a moment.</span></p>
   <button class="send"><span lang="ko">구독 신청</span><span lang="en">Subscribe</span></button>
-  <p class="after"><span lang="ko">관리자가 승인하면 메일이 시작됩니다.</span><span lang="en">Emails start once an administrator approves your request.</span></p>
+  <p class="after"><span lang="ko">관리자가 승인하면 메일이 시작됩니다.</span><span lang="en">Emails start once an administrator approves your request.</span><br><span lang="ko">입력하신 정보는 <a href="privacy.html">개인정보 처리방침</a>에 따라 처리합니다.</span><span lang="en">We handle your information as described in the <a href="privacy.html#en">privacy policy</a>.</span></p>
 </form>
 
 <div class="card" id="done" tabindex="-1" hidden>
